@@ -35,6 +35,7 @@ const salarioDiario = calcularSalarioDiario(4002.30, 30);
 console.log(salarioDiario);
 
 function calcularHorasTrabajadas(horaEntrada, horaSalida, horaDescanso) {
+    //*: VALIDACION DE HORARIOS
     if (
         horaEntrada < 0 ||
         horaEntrada > 23 ||
@@ -42,20 +43,48 @@ function calcularHorasTrabajadas(horaEntrada, horaSalida, horaDescanso) {
         horaSalida > 23
     ) {
         return 0;
+    };
+
+    //*: VALIDACION DE ENTRADA Y SALIDA IGUALES
+    if (horaEntrada === horaSalida) {
+        return 0;
     }
 
-    let resultado = (horaSalida - horaEntrada) - horaDescanso;
+    //* CALCULO DE JORNADAS NORMALES Y NOCTURNAS
+    let tiempoTranscurrido;
 
     if (horaEntrada > horaSalida) {
-        resultado = (24 - horaEntrada) + horaSalida - horaDescanso;
-    } else if (horaEntrada === horaSalida) {
-        resultado = 0;
+        tiempoTranscurrido = (24 - horaEntrada) + horaSalida;
+    } else {
+        tiempoTranscurrido = horaSalida - horaEntrada;
+    }
+
+    //* VALIDACION DEL TIEMPO DE DESCANSO
+    if (horaDescanso < 0 ||
+        horaDescanso > 2 ||
+        horaDescanso > tiempoTranscurrido
+    ) {
+        return 0;
     };
+
+    //* CALCULO DE HORAS EFECTIVAMENTES TRABAJADAS
+    let resultado = tiempoTranscurrido - horaDescanso;
+
     return resultado;
+};
+
+function convertirMinutosAHoras(minutos){
+    return minutos / 60;
+};
+
+function convertirHorasAMinutos(horas, minutos = 0) {
+    const resultado = (horas * 60) + minutos
+
+    return resultado
 }
+
+const horasExactas = convertirHorasAMinutos(8)
 
 const horasTrabajadas = calcularHorasTrabajadas(22, 6, 1);
 console.log(horasTrabajadas);
-console.log(calcularHorasTrabajadas(6, 17, 1));
-console.log(calcularHorasTrabajadas(22, 6, 1));
-console.log(calcularHorasTrabajadas(27, 17, 1));
+console.log(horasExactas);
