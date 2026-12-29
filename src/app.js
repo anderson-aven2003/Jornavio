@@ -23,8 +23,6 @@ console.log(pagoHorasSimples);
 console.log(pagoHorasDobles);
 console.log(totalHorasExtras);
 
-console.log("ESPACIO")
-
 function calcularSalarioDiario(salarioMensual, dias) {
     const resultado = salarioMensual / dias;
     return resultado
@@ -34,57 +32,68 @@ const salarioDiario = calcularSalarioDiario(4002.30, 30);
 
 console.log(salarioDiario);
 
-function calcularHorasTrabajadas(horaEntrada, horaSalida, horaDescanso) {
+function calcularHorasTrabajadas(entrada, salida, descanso) {
     //*: VALIDACION DE HORARIOS
     if (
-        horaEntrada < 0 ||
-        horaEntrada > 23 ||
-        horaSalida < 0 ||
-        horaSalida > 23
+        entrada < 0 ||
+        entrada > 1439 ||
+        !Number.isInteger(entrada) ||
+        salida < 0 ||
+        salida > 1439 ||
+        !Number.isInteger(salida)
     ) {
         return 0;
     };
 
     //*: VALIDACION DE ENTRADA Y SALIDA IGUALES
-    if (horaEntrada === horaSalida) {
+    if (entrada === salida) {
         return 0;
     }
 
-    //* CALCULO DE JORNADAS NORMALES Y NOCTURNAS
+    //*: CALCULO DE JORNADAS NORMALES Y NOCTURNAS
     let tiempoTranscurrido;
 
-    if (horaEntrada > horaSalida) {
-        tiempoTranscurrido = (24 - horaEntrada) + horaSalida;
+    if (entrada > salida) {
+        tiempoTranscurrido = (1440 - entrada) + salida;
     } else {
-        tiempoTranscurrido = horaSalida - horaEntrada;
+        tiempoTranscurrido = salida - entrada;
     }
 
-    //* VALIDACION DEL TIEMPO DE DESCANSO
-    if (horaDescanso < 0 ||
-        horaDescanso > 2 ||
-        horaDescanso > tiempoTranscurrido
+    //*: VALIDACION DEL TIEMPO DE DESCANSO
+    if (descanso < 0 ||
+        descanso > 120 ||
+        descanso > tiempoTranscurrido ||
+        !Number.isInteger(descanso)
     ) {
         return 0;
     };
 
-    //* CALCULO DE HORAS EFECTIVAMENTES TRABAJADAS
-    let resultado = tiempoTranscurrido - horaDescanso;
+    //*: CALCULO DE HORAS EFECTIVAMENTES TRABAJADAS
+    let resultado = tiempoTranscurrido - descanso;
 
     return resultado;
 };
 
-function convertirMinutosAHoras(minutos){
+//*: FUNCION PARA CONVERTIR MINUTOS A HORAS
+
+function convertirMinutosAHoras(minutos) {
     return minutos / 60;
 };
 
+//*: FUNCION PARA CONVERTIR HORAS A MINUTOS
 function convertirHorasAMinutos(horas, minutos = 0) {
     const resultado = (horas * 60) + minutos
 
     return resultado
 }
 
-const horasExactas = convertirHorasAMinutos(8)
+const entrada = convertirHorasAMinutos(22);
+const salida = convertirHorasAMinutos(6);
+const descanso = convertirHorasAMinutos(1, 30);
+const horasTrabajadas = calcularHorasTrabajadas(entrada, salida, descanso);
+const horas = Math.floor(horasTrabajadas / 60)
+const minutosRestantes = horasTrabajadas % 60;
 
-const horasTrabajadas = calcularHorasTrabajadas(22, 6, 1);
 console.log(horasTrabajadas);
-console.log(horasExactas);
+console.log(`horas trabajadas: ${horas} horas y ${minutosRestantes} minutos`)
+console.log(horasTrabajadas(22, 6, 60))
