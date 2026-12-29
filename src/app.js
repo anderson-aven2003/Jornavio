@@ -1,99 +1,98 @@
-const perfilSalarial = {
-    salarioDiario: 133.41,
-    horasJornada: 8,
-    bonificacionMensual: 250,
-    horasExtraSimple: 1.5,
-    horasExtraDoble: 2
+const salaryProfile = {
+    dailySalary: 133.41,
+    workdayHours: 8,
+    monthlyBonus: 250,
+    simpleOvertimeMultiplier: 1.5,
+    doubleOvertimeMultiplier: 2
 };
 
-const valorHora = perfilSalarial.salarioDiario / perfilSalarial.horasJornada;
-const valorHoraExtraSimple = valorHora * perfilSalarial.horasExtraSimple;
-const valorHoraExtraDoble = valorHora * perfilSalarial.horasExtraDoble;
-const cantidadHorasSimples = 12;
-const cantidadHorasDobles = 3;
-const pagoHorasSimples = cantidadHorasSimples * valorHoraExtraSimple;
-const pagoHorasDobles = cantidadHorasDobles * valorHoraExtraDoble;
-const totalHorasExtras = pagoHorasSimples + pagoHorasDobles;
+const hourlyRate = salaryProfile.dailySalary / salaryProfile.workdayHours;
+const simpleOvertimeRate = hourlyRate * salaryProfile.simpleOvertimeMultiplier;
+const doubleOvertimeRate = hourlyRate * salaryProfile.doubleOvertimeMultiplier;
+const simpleOvertimeHours = 12;
+const doubleOvertimeHours = 3;
+const simpleOvertimePay = simpleOvertimeHours * simpleOvertimeRate;
+const doubleOvertimePay = doubleOvertimeHours * doubleOvertimeRate;
+const totalOvertimePay = simpleOvertimePay + doubleOvertimePay;
 
-console.log(perfilSalarial);
-console.log(valorHora);
-console.log(valorHoraExtraSimple);
-console.log(valorHoraExtraDoble);
-console.log(pagoHorasSimples);
-console.log(pagoHorasDobles);
-console.log(totalHorasExtras);
+console.log(salaryProfile);
+console.log(hourlyRate);
+console.log(simpleOvertimeRate);
+console.log(doubleOvertimeRate);
+console.log(simpleOvertimePay);
+console.log(doubleOvertimePay);
+console.log(totalOvertimePay);
 
-function calcularSalarioDiario(salarioMensual, dias) {
-    const resultado = salarioMensual / dias;
-    return resultado
+function calculateDailySalary(monthlySalary, days) {
+    const calculatedDailySalary = monthlySalary / days;
+    return calculatedDailySalary;
 }
 
-const salarioDiario = calcularSalarioDiario(4002.30, 30);
+const dailySalary = calculateDailySalary(4002.30, 30);
 
-console.log(salarioDiario);
+console.log(dailySalary);
 
-function calcularHorasTrabajadas(entrada, salida, descanso) {
+function calculateWorkedMinutes(entryTime, exitTime, breakMinutes) {
     //*: VALIDACION DE HORARIOS
     if (
-        entrada < 0 ||
-        entrada > 1439 ||
-        !Number.isInteger(entrada) ||
-        salida < 0 ||
-        salida > 1439 ||
-        !Number.isInteger(salida)
+        entryTime < 0 ||
+        entryTime > 1439 ||
+        !Number.isInteger(entryTime) ||
+        exitTime < 0 ||
+        exitTime > 1439 ||
+        !Number.isInteger(exitTime)
     ) {
         return 0;
     };
 
     //*: VALIDACION DE ENTRADA Y SALIDA IGUALES
-    if (entrada === salida) {
+    if (entryTime === exitTime) {
         return 0;
-    }
+    };
 
     //*: CALCULO DE JORNADAS NORMALES Y NOCTURNAS
-    let tiempoTranscurrido;
+    let elapsedMinutes;
 
-    if (entrada > salida) {
-        tiempoTranscurrido = (1440 - entrada) + salida;
+    if (entryTime > exitTime) {
+        elapsedMinutes = (1440 - entryTime) + exitTime;
     } else {
-        tiempoTranscurrido = salida - entrada;
-    }
+        elapsedMinutes = exitTime - entryTime;
+    };
 
     //*: VALIDACION DEL TIEMPO DE DESCANSO
-    if (descanso < 0 ||
-        descanso > 120 ||
-        descanso > tiempoTranscurrido ||
-        !Number.isInteger(descanso)
+    if (breakMinutes < 0 ||
+        breakMinutes > 120 ||
+        breakMinutes > elapsedMinutes ||
+        !Number.isInteger(breakMinutes)
     ) {
         return 0;
     };
 
-    //*: CALCULO DE HORAS EFECTIVAMENTES TRABAJADAS
-    let resultado = tiempoTranscurrido - descanso;
+    //*: CALCULO DE MINUTOS EFECTIVAMENTES TRABAJADAS
+    const workedMinutes = elapsedMinutes - breakMinutes;
 
-    return resultado;
+    return workedMinutes;
 };
 
 //*: FUNCION PARA CONVERTIR MINUTOS A HORAS
 
-function convertirMinutosAHoras(minutos) {
-    return minutos / 60;
+function convertMinutesToHours(minutes) {
+    return minutes / 60;
 };
 
 //*: FUNCION PARA CONVERTIR HORAS A MINUTOS
-function convertirHorasAMinutos(horas, minutos = 0) {
-    const resultado = (horas * 60) + minutos
+function convertHoursToMinutes(hours, minutes = 0) {
+    const totalMinutes = (hours * 60) + minutes;
 
-    return resultado
+    return totalMinutes;
 }
 
-const entrada = convertirHorasAMinutos(22);
-const salida = convertirHorasAMinutos(6);
-const descanso = convertirHorasAMinutos(1, 30);
-const horasTrabajadas = calcularHorasTrabajadas(entrada, salida, descanso);
-const horas = Math.floor(horasTrabajadas / 60)
-const minutosRestantes = horasTrabajadas % 60;
+const entryTime = convertHoursToMinutes(22);
+const exitTime = convertHoursToMinutes(6);
+const breakMinutes = convertHoursToMinutes(1, 30);
+const workedMinutes = calculateWorkedMinutes(entryTime, exitTime, breakMinutes);
+const hours = Math.floor(workedMinutes / 60);
+const remainingMinutes = workedMinutes % 60;
 
-console.log(horasTrabajadas);
-console.log(`horas trabajadas: ${horas} horas y ${minutosRestantes} minutos`)
-console.log(horasTrabajadas(22, 6, 60))
+console.log(workedMinutes);
+console.log(`horas trabajadas: ${hours} horas y ${remainingMinutes} minutos`);
