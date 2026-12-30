@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Jornavio: proyecto de software para registrar jornadas laborales y calcular el tiempo trabajado.">
+
+    <title>Jornavio | Gestión de jornadas laborales</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#inicio" class="logo">JORNAVIO<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#proyecto">Proyecto</a>
+                <a href="#funcionamiento">Funcionamiento</a>
+                <a href="#tecnologia">Tecnología</a>
+            </div>
+
+            <a href="#estado" class="nav-button">Estado del proyecto</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+        <section class="hero container" id="inicio">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    PROYECTO DE SOFTWARE · EN DESARROLLO
+                </span>
+
+                <h1>
+                    El tiempo trabajado
+                    <span>merece precisión.</span>
+                </h1>
+
+                <p>
+                    Jornavio es un sistema enfocado en el registro
+                    de jornadas laborales, el cálculo de horas
+                    trabajadas y la estimación de remuneraciones.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#proyecto" class="primary-button">
+                        Conocer el proyecto
+                    </a>
+
+                    <a href="#tecnologia" class="secondary-button">
+                        Explorar la tecnología
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-card">
+
+                <div class="card-header">
+                    <span>JORNADA LABORAL</span>
+                    <span class="status-dot">● En desarrollo</span>
+                </div>
+
+                <div class="time-display">
+                    48:00
+                </div>
+
+                <p>Horas transcurridas en una jornada</p>
+
+                <div class="card-divider"></div>
+
+                <div class="card-information">
+                    <span>Cálculo basado en fechas completas</span>
+                    <strong>JavaScript</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROBLEMA -->
+        <section class="section problem-section" id="proyecto">
+
+            <div class="container">
+
+                <span class="eyebrow">EL PROBLEMA</span>
+
+                <h2>
+                    Comprender y controlar
+                    <span>el tiempo laboral.</span>
+                </h2>
+
+                <p class="section-description">
+                    Los registros de jornadas y los cálculos de
+                    horas pueden resultar complicados cuando se
+                    realizan manualmente o se encuentran dispersos.
+                </p>
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+                        <span class="feature-number">01</span>
+                        <h3>Registros dispersos</h3>
+                        <p>
+                            Dificultad para mantener un historial
+                            organizado de entradas y salidas.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">02</span>
+                        <h3>Cálculos manuales</h3>
+                        <p>
+                            Posibilidad de cometer errores al
+                            calcular jornadas y horas extras.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">03</span>
+                        <h3>Poca visibilidad</h3>
+                        <p>
+                            Dificultad para consultar el tiempo
+                            trabajado y estimar remuneraciones.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FUNCIONAMIENTO -->
+        <section class="section container" id="funcionamiento">
+
+            <span class="eyebrow">LA PROPUESTA</span>
+
+            <h2>¿Qué busca hacer Jornavio?</h2>
+
+            <p class="section-description">
+                Centralizar la información de las jornadas laborales
+                y automatizar los cálculos relacionados con el
+                tiempo trabajado.
+            </p>
+
+            <div class="steps">
+
+                <article class="step">
+                    <span>01</span>
+                    <h3>Registrar</h3>
+                    <p>
+                        Guardar las fechas y horas de entrada,
+                        salida y descansos.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <span>02</span>
+                    <h3>Calcular</h3>
+                    <p>
+                        Determinar el tiempo transcurrido y
+                        descontar los descansos correspondientes.
+                    </p>
+                </article>
+
+                <article class="step">
+                    <span>03</span>
+                    <h3>Consultar</h3>
+                    <p>
+                        Organizar los registros y consultar
+                        estimaciones salariales.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- TECNOLOGÍA -->
+        <section class="section technology-section" id="tecnologia">
+
+            <div class="container">
+
+                <span class="eyebrow">DESARROLLO TÉCNICO</span>
+
+                <h2>¿Qué hay detrás de Jornavio?</h2>
+
+                <p class="section-description">
+                    Actualmente el desarrollo se concentra en
+                    construir y validar el motor de cálculos
+                    utilizando JavaScript.
+                </p>
+
+                <div class="code-layout">
+
+                    <div class="code-description">
+
+                        <article>
+                            <h3>Perfil salarial</h3>
+                            <p>
+                                Define parámetros salariales que
+                                sirven como base para realizar
+                                estimaciones.
+                            </p>
+                        </article>
+
+                        <article>
+                            <h3>Cálculo de jornadas</h3>
+                            <p>
+                                Calcula la diferencia entre fechas
+                                completas, permitiendo contemplar
+                                jornadas superiores a 24 horas.
+                            </p>
+                        </article>
+
+                        <article>
+                            <h3>Validación de información</h3>
+                            <p>
+                                Comprueba fechas y orden cronológico
+                                para evitar cálculos incorrectos.
+                            </p>
+                        </article>
+
+                    </div>
+
+                    <div class="code-window">
+
+                        <div class="window-header">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <p>app.js</p>
+                        </div>
+
+                        <pre><code>function calculateElapsedMinutes(
+    entryDateTime,
+    exitDateTime
+) {
+    if (exitDateTime > entryDateTime) {
+
+        const elapsedMilliseconds =
+            exitDateTime - entryDateTime;
+
+        const elapsedMinutes =
+            elapsedMilliseconds / 60000;
+
+        return {
+            success: true,
+            elapsedMinutes
+        };
+
+    } else {
+        return {
+            success: false,
+            error: "Fecha de salida inválida"
+        };
+    }
+}</code></pre>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ESTADO -->
+        <section class="section container" id="estado">
+
+            <span class="eyebrow">ESTADO DEL PROYECTO</span>
+
+            <h2>Construyendo desde la lógica.</h2>
+
+            <p class="section-description">
+                Jornavio se encuentra en una etapa inicial de
+                desarrollo. La prioridad es validar correctamente
+                los cálculos antes de construir el resto del sistema.
+            </p>
+
+            <div class="status-list">
+
+                <div class="status-item">
+                    <div>
+                        <h3>Perfil salarial y cálculos iniciales</h3>
+                        <p>Parámetros y operaciones salariales.</p>
+                    </div>
+                    <span class="completed">Implementado</span>
+                </div>
+
+                <div class="status-item">
+                    <div>
+                        <h3>Cálculo mediante fechas completas</h3>
+                        <p>Diferencia de tiempo y validaciones iniciales.</p>
+                    </div>
+                    <span class="completed">En desarrollo</span>
+                </div>
+
+                <div class="status-item">
+                    <div>
+                        <h3>Gestión de descansos y registros</h3>
+                        <p>Descuento de descansos y almacenamiento.</p>
+                    </div>
+                    <span class="pending">Pendiente</span>
+                </div>
+
+                <div class="status-item">
+                    <div>
+                        <h3>Reportes y evidencias</h3>
+                        <p>Historial y generación de documentos PDF.</p>
+                    </div>
+                    <span class="pending">Futuro</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="container">
+            <a href="#inicio" class="logo">JORNAVIO<span>.</span></a>
+
+            <p>
+                Proyecto personal de desarrollo de software.
+                Actualmente en construcción.
+            </p>
+
+            <span class="copyright">
+                © 2026 Jornavio. Todos los derechos reservados.
+            </span>
+        </div>
+
+    </footer>
+
+</body>
+</html>
