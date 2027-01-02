@@ -95,14 +95,21 @@ const entryTimestamp = entryDateTime.getTime();
 const exitTimestamp = exitDateTime.getTime();
 
 function calculateElapsedMinutes(entryDateTime, exitDateTime) {
+    if (!(entryDateTime instanceof Date) ||
+        !(exitDateTime instanceof Date)) {
+        return {
+            success: false,
+            error: "Fecha inválida"
+        }
+    };
     if (Number.isNaN(entryDateTime.getTime()) ||
         Number.isNaN(exitDateTime.getTime())) {
-            return{
-                success: false,
-                error: "fecha invàlida"
-            };
+        return {
+            success: false,
+            error: "Fecha inválida"
+        };
     };
-    if (entryDateTime < exitDateTime) {
+    if (exitDateTime > entryDateTime) {
         const elapsedMilliseconds = exitDateTime - entryDateTime;
         const elapsedMinutes = elapsedMilliseconds / 60000;
         return {
@@ -120,37 +127,55 @@ function calculateElapsedMinutes(entryDateTime, exitDateTime) {
 
 const elapsedMinutes = calculateElapsedMinutes(entryDateTime, exitDateTime);
 
-console.log(elapsedMinutes);
+function calculateWorkedMinutes(elapsedMinutes, breakMinutes) {
+    if (!Number.isInteger(breakMinutes) ||
+        breakMinutes <= 0 ||
+        elapsedMinutes < 0 ||
+        !Number.isInteger(elapsedMinutes) ||
+        breakMinutes >= elapsedMinutes
+    ) {
+        return {
+            success: false,
+            error: "Los minutos proporcionados son inválidos"
+        }
+    }
+    const workedMinutes = elapsedMinutes - breakMinutes
+
+    return {
+        success: true,
+        workedMinutes: workedMinutes
+    }
+};
+
+console.log("??", elapsedMinutes);
 
 
 console.log(workedMinutes);
-// PRUEBAS DE LA FUNCIÓN calculateElapsedMinutes
 
-// PRUEBA 1: Jornada de 48 horas
-const test1 = calculateElapsedMinutes(
-    new Date("2026-12-29T06:00:00-06:00"),
-    new Date("2026-12-31T06:00:00-06:00")
-);
+// PRUEBA 1: Jornada de 48 horas con 90 minutos de descanso
+const test1 = calculateWorkedMinutes(2880, 90);
+console.log("Prueba 1:", test1);
 
-// PRUEBA 2: Entrada y salida en el mismo instante
-const test2 = calculateElapsedMinutes(
-    new Date("2026-12-29T06:00:00-06:00"),
-    new Date("2026-12-29T06:00:00-06:00")
-);
+// PRUEBA 2: Descanso negativo
+const test2 = calculateWorkedMinutes(480, -30);
+console.log("Prueba 2:", test2);
 
-// PRUEBA 3: Salida anterior a la entrada
-const test3 = calculateElapsedMinutes(
-    new Date("2026-12-31T06:00:00-06:00"),
-    new Date("2026-12-29T06:00:00-06:00")
-);
+// PRUEBA 3: Descanso mayor al tiempo transcurrido
+const test3 = calculateWorkedMinutes(480, 500);
+console.log("Prueba 3:", test3);
 
-// PRUEBA 4: Fecha de entrada inválida
-const test4 = calculateElapsedMinutes(
-    new Date("fecha incorrecta"),
-    new Date("2026-12-31T06:00:00-06:00")
-);
+// PRUEBA 4: Descanso decimal
+const test4 = calculateWorkedMinutes(480, 30.5);
+console.log("Prueba 4:", test4);
 
-console.log("Estado prueba 1:", test1.success);
-console.log("Estado prueba 2:", test2.success);
-console.log("Estado prueba 3:", test3.success);
-console.log("Estado prueba 4:", test4.success);
+// PRUEBA 5: Tiempo transcurrido negativo
+const test5 = calculateWorkedMinutes(-100, 30);
+console.log("Prueba 5:", test5);
+
+// PRUEBA 6: Tiempo transcurrido decimal
+const test6 = calculateWorkedMinutes(480.5, 30);
+console.log("Prueba 6:", test6);
+
+// PRUEBA 7: Descanso igual al tiempo transcurrido
+const test7 = calculateWorkedMinutes(480, 480);
+console.log("Prueba 7:", test7);
